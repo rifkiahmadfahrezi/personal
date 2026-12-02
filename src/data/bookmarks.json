@@ -2,7 +2,7 @@
   {
     "title": "Learn system design visually",
     "url": "https://designed-to-scale.vercel.app",
-    "purpose": "learn",
+    "purpose": "System design",
     "tags": [
       "system design"
     ]
@@ -10,7 +10,7 @@
   {
     "title": "An anime styled UI components",
     "url": "https://sakuga-vfx.vercel.app/gallery/",
-    "purpose": "frontend",
+    "purpose": "Anime styled UI",
     "tags": [
       "unique",
       "UI"
