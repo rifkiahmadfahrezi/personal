@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Maximize2 } from "lucide-react";
 import projects from "@/data/projects.json";
 import { SplitText } from "@/components/fx/split-text";
-import { ImagePopupButton } from "./image-popup-button";
 
 type Project = (typeof projects)[number];
 
@@ -29,7 +29,7 @@ export const WorkList = ({ items = projects }: { items?: Project[] }) => {
          onPointerLeave={() => setActive(null)}
       >
          <ul className="group/list border-t border-border">
-            {items.map(({ title, description, link, image, role }, i) => (
+            {items.map(({ title, slug, description, link, image, role }, i) => (
                <li
                   key={link}
                   onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
@@ -73,7 +73,17 @@ export const WorkList = ({ items = projects }: { items?: Project[] }) => {
 
                   <div className={`relative z-10 items-center gap-3 lg:col-span-2 lg:flex lg:justify-end ${image ? "flex" : "hidden"}`}>
                      {image && (
-                        <ImagePopupButton image={image.full} title={title} link={link} alt={`Full design of ${title}`} />
+                        <Link
+                           href={`/project/${slug}`}
+                           scroll={false}
+                           data-modal
+                           data-cursor="Open"
+                           aria-label={`Full design of ${title}`}
+                           className="label inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-border px-3 transition-colors duration-300 hover:border-foreground hover:!text-foreground"
+                        >
+                           <Maximize2 className="size-3 shrink-0" />
+                           <span>Full design</span>
+                        </Link>
                      )}
                      <ArrowUpRight className="pointer-events-none ml-auto size-6 shrink-0 text-muted-foreground transition-all duration-500 ease-out-expo lg:ml-0 group-hover/item:rotate-45 group-hover/item:text-signal" />
                   </div>
