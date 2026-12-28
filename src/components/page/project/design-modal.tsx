@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import {
@@ -10,56 +11,50 @@ import {
    DrawerHeader,
    DrawerTitle,
    DrawerDescription,
-   DrawerTrigger,
    DrawerClose,
 } from "@/components/ui/drawer";
-import { Maximize2, ExternalLink, X, Loader2 } from "lucide-react";
+import { ExternalLink, X, Loader2 } from "lucide-react";
 
-interface ImagePopupButtonProps {
+interface DesignModalProps {
+   slug: string;
    image: string;
-   alt: string;
-   title?: string;
-   link?: string;
-   className?: string;
+   title: string;
+   link: string;
 }
 
-export const ImagePopupButton = ({
-   image,
-   alt,
-   title,
-   link,
-   className,
-}: ImagePopupButtonProps) => {
-   const [isOpen, setIsOpen] = useState(false);
+// Rendered by the intercepted route, so closing means going back in history.
+export const DesignModal = ({ slug, image, title, link }: DesignModalProps) => {
+   const router = useRouter();
+   const [isOpen, setIsOpen] = useState(true);
    const [isImageLoading, setIsImageLoading] = useState(true);
+   const path = `/project/${slug}`;
+
+   // Applies to this history entry only: a refresh renders the full page, which should start at the
+   // top instead of inheriting the scroll position of the page behind the modal.
+   useEffect(() => {
+      history.scrollRestoration = "manual";
+   }, []);
 
    return (
       <Drawer
          open={isOpen}
-         onOpenChange={(open) => {
-            setIsOpen(open);
-            if (open) setIsImageLoading(true);
+         onOpenChange={setIsOpen}
+         onAnimationEnd={(open) => {
+            // Browser back during the exit animation already left this route.
+            if (!open && location.pathname === path) router.back();
          }}
       >
-         <DrawerTrigger asChild>
-            <button
-               type="button"
-               data-cursor="Open"
-               className={cn(
-                  "label inline-flex h-9 shrink-0 items-center whitespace-nowrap gap-1.5 rounded-full border border-border px-3 transition-colors duration-300 hover:border-foreground hover:!text-foreground",
-                  className
-               )}
-            >
-               <Maximize2 className="size-3 shrink-0" />
-               <span>Full design</span>
-            </button>
-         </DrawerTrigger>
-         <DrawerContent className="max-h-[90vh]">
+         <DrawerContent
+            className="max-h-[90vh]"
+            onCloseAutoFocus={() =>
+               document.querySelector<HTMLElement>(`a[data-modal][href="${path}"]`)?.focus({ preventScroll: true })
+            }
+         >
             <div className="mx-auto w-full max-w-4xl flex flex-col h-full overflow-hidden">
                <DrawerHeader className="flex flex-row items-center justify-between border-b pb-3 pt-4 px-4 sm:px-6 shrink-0">
                   <div className="space-y-0.5 text-left">
                      <DrawerTitle className="text-base font-semibold">
-                        {title ? `${title} — Full Design` : "Full Design Preview"}
+                        {title} — Full Design
                      </DrawerTitle>
                      <DrawerDescription className="text-xs text-muted-foreground">
                         Scroll down inside the preview to view the complete design screenshot.
@@ -105,7 +100,7 @@ export const ImagePopupButton = ({
                      )}
                      <Image
                         src={image}
-                        alt={alt}
+                        alt={`Full design of ${title}`}
                         width={1400}
                         height={2800}
                         unoptimized
@@ -122,5 +117,3 @@ export const ImagePopupButton = ({
       </Drawer>
    );
 };
-
-

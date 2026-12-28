@@ -1,6 +1,7 @@
 [
    {
       "title": "nekode/ui",
+      "slug": "nekode-ui",
       "description": "Open-source shadcn/ui registry of components, blocks and templates, installable straight from the shadcn CLI. Built with React, TanStack Router, Tailwind CSS and TypeScript, documented with Fumadocs.",
       "link": "https://ui.nekode.id",
       "image": null,
@@ -8,6 +9,7 @@
    },
    {
       "title": "smktarpan1.sch.id",
+      "slug": "smktarpan1",
       "description": "Responsive website for a vocational high school. Designed in Figma, built with React, Vite and Tailwind CSS.",
       "link": "https://smktarpan1.sch.id",
       "image": {
@@ -18,6 +20,7 @@
    },
    {
       "title": "syergie.com",
+      "slug": "syergie",
       "description": "Company profile for an energy consulting firm, taken from Figma UI design to a Next.js and Tailwind CSS build.",
       "link": "https://syergie.com",
       "image": {

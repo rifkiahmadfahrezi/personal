@@ -30,6 +30,7 @@ export const PageTransition = () => {
          if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
          const a = (e.target as Element).closest?.("a");
          if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+         if ("modal" in a.dataset) return; // opens an intercepted modal route, not a new page
          const url = new URL(a.href, location.href);
          if (url.origin !== location.origin || url.pathname === location.pathname) return;
          e.preventDefault();

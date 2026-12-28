@@ -14,7 +14,7 @@ export const BaseLayout = ({
       <>
          <Backdrop />
          <Navbar />
-         <main className="min-h-[100svh]">{children}</main>
+         <main className="min-h-[100svh] overflow-x-clip">{children}</main>
          <Footer />
          <Cursor />
          <PageTransition />
